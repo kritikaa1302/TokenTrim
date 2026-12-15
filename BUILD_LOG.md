@@ -5,29 +5,28 @@
 **Hours worked:** 4
 
 **Shipped today:**
-- Initialized the TokenTrim application using Next.js and TypeScript.
-- Installed project dependencies and configured the local development environment.
-- Created the initial landing page with TokenTrim branding and product messaging.
-- Implemented and verified the API health-check endpoint.
-- Successfully launched the application using the Next.js development server and Turbopack.
-- Verified the application at `http://localhost:3000`.
-- Verified the health endpoint at `http://localhost:3000/api/health`, confirming the expected service status.
-- Established the initial project architecture and organized the application modules.
-- Created a public GitHub repository and pushed the initial project code.
-- Prepared the initial project README and development documentation.
+- Initialized the TokenTrim project using Next.js and TypeScript.
+- Set up the initial project structure, dependencies, and GitHub repository.
+- Created the initial README.md and documented the project setup and development progress in BUILD_LOG.md.
+- Implemented a health-check API endpoint at /api/health that returns the service status as JSON.
+- Configured GitHub Actions to run linting, TypeScript type-checking, and automated tests.
+- Investigated an initial CI failure caused by Vitest not finding any test files.
+- Added tests/health.test.ts with three tests covering the health endpoint's HTTP status and JSON response.
+- Ran the tests and pushed the fix. The latest GitHub Actions workflow run completed successfully.
 
 **Learned:**
-- Understood the Next.js App Router structure and the use of route handlers for backend APIs.
-- Explored how to organize frontend components, business logic, validation, and external integrations.
-- Identified the importance of keeping financial calculations deterministic and using AI only for structured workload extraction.
-- Learned how to initialize a local Git repository, connect it to GitHub, and resolve unrelated Git histories.
+- How GitHub Actions executes CI checks when code is pushed to the repository.
+- How Vitest discovers test files using its configuration.
+- How to test a Next.js Route Handler directly by importing its GET function and checking the returned response.
+- Why automated tests should verify actual application behaviour rather than being created just to make CI pass.
 
 **Stuck on:**
 - Encountered Windows `EPERM` permission errors and an interrupted npm installation while the project was inside OneDrive.
 - Moved the project to `C:\Project` to avoid potential file-locking issues.
 - Encountered a Git push rejection because the remote repository contained an independent commit history.
 - Resolved the Git history issue by merging the remote and local histories, then synchronized the repository successfully.
-
+- The initial GitHub Actions workflow failed because no test files existed in the configured tests/**/*.test.ts path.
+- Investigated the Vitest logs, checked the configuration, created a real health API test file, and verified that the latest CI run passed.
 **Tomorrow:**
 - Improve the landing page and navigation.
 - Start developing the workload input interface.
