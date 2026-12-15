@@ -1,6 +1,6 @@
 # TokenTrim
 Trim your tokens, Slash your AI costs!!
-# TokenTrim ✂️
+# TokenTrim
 
 ### Trim your tokens. Slash your AI costs.
 
@@ -10,7 +10,7 @@ Trim your tokens, Slash your AI costs!!
 
 ---
 
-## 🚀 Project Overview
+## Project Overview
 
 Most development teams continue using the same LLM model even when cheaper alternatives could handle certain workloads effectively.
 
