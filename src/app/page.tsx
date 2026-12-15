@@ -12,7 +12,11 @@ export default function HomePage() {
         <h1 className="max-w-3xl text-5xl font-semibold tracking-tight text-slate-950 sm:text-6xl">Trim your tokens.<br /><span className="text-blue-600">Slash your AI costs.</span></h1>
         <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-600">Find where your LLM spend is going, compare smarter model choices, and uncover practical ways to reduce your API bill.</p>
         <div className="mt-9 flex flex-wrap justify-center gap-3">
-          <span className="rounded-xl bg-blue-600 px-6 py-3 font-semibold text-white">Audit builder coming next</span>
+        <Link
+          href="/audit"
+          className="rounded-xl bg-blue-600 px-6 py-3 font-semibold text-white transition hover:bg-blue-700" >
+          Start free audit →
+        </Link>
           <span className="rounded-xl border border-slate-300 bg-white px-6 py-3 font-semibold text-slate-700">No login required</span>
         </div>
         <p className="mt-12 text-sm text-slate-500">A Meterline product concept · Built for teams using LLM APIs</p>
