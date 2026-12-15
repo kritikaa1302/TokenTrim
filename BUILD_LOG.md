@@ -2,7 +2,7 @@
 
 ## Day 1 — 2026-12-15
 
-**Hours worked:** [Enter your actual total hours]
+**Hours worked:** 4
 
 **Shipped today:**
 - Initialized the TokenTrim application using Next.js and TypeScript.
