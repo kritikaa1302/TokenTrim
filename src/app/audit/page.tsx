@@ -1,6 +1,6 @@
 
 "use client";
-
+import Link from "next/link";
 import { useEffect, useState } from "react";
 
 type Workload = {
@@ -50,7 +50,10 @@ export default function AuditPage() {
   const [restored, setRestored] = useState(false);
 
   // Restore saved workloads after the page loads.
-  useEffect(() => {
+useEffect(() => {
+  let cancelled = false;
+
+  const restoreWorkloads = async () => {
     try {
       const saved = localStorage.getItem("tokentrim-workloads");
 
@@ -65,8 +68,17 @@ export default function AuditPage() {
       console.error("Could not restore saved workloads.");
     }
 
-    setRestored(true);
-  }, []);
+    if (!cancelled) {
+      setRestored(true);
+    }
+  };
+
+  restoreWorkloads();
+
+  return () => {
+    cancelled = true;
+  };
+}, []);
 
   // Save whenever the workloads change.
   useEffect(() => {
@@ -145,9 +157,9 @@ export default function AuditPage() {
     <main className="min-h-screen bg-slate-50 px-4 py-8 sm:px-6">
       <div className="mx-auto max-w-4xl">
         <header className="mb-10 flex items-center justify-between">
-          <a href="/" className="text-xl font-bold tracking-tight">
-            TokenTrim<span className="text-blue-600">.</span>
-          </a>
+          <Link href="/" className="text-xl font-bold tracking-tight">
+  TokenTrim<span className="text-blue-600">.</span>
+</Link>
 
           <span className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs text-slate-600">
             Workload audit
@@ -160,13 +172,12 @@ export default function AuditPage() {
           </p>
 
           <h1 className="text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">
-            Let's understand your LLM workloads.
+            Let&apos;s understand your LLM workloads.
           </h1>
 
           <p className="mt-3 max-w-2xl leading-7 text-slate-600">
             Tell us which models you use, how often you use them,
-            and what kind of work they perform. We'll use this
-            information to estimate your current API spending.
+            and what kind of work they perform. We&apos;ll use this information to estimate your current API spending.
           </p>
         </section>
 
