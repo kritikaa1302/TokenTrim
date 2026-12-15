@@ -1,6 +1,4 @@
 # TokenTrim
-Trim your tokens, Slash your AI costs!!
-# TokenTrim
 
 ### Trim your tokens. Slash your AI costs.
 
