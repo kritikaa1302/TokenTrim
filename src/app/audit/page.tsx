@@ -1,5 +1,6 @@
 
 "use client";
+import { workloadListSchema } from "@/lib/schemas/workload";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
@@ -127,31 +128,28 @@ useEffect(() => {
     );
   }
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+ 
+function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  event.preventDefault();
 
-    const invalid = workloads.some((workload) =>
-      [
-        workload.requestsPerMonth,
-        workload.inputTokens,
-        workload.outputTokens,
-      ].some((value) => value.trim() === "" || Number(value) < 0)
-    );
+  const result = workloadListSchema.safeParse(workloads);
 
-    if (invalid) {
-      alert("Please enter valid request and token volumes.");
-      return;
-    }
+  if (!result.success) {
+    const firstError = result.error.issues[0];
 
-    // For now, keep the validated workload data saved.
-    // Cost analysis will be implemented in a later step.
-    localStorage.setItem(
-      "tokentrim-workloads",
-      JSON.stringify(workloads)
-    );
-
-    alert("Workloads saved! Cost analysis is coming next.");
+    alert(firstError.message);
+    return;
   }
+
+  // Store validated and converted workload data.
+  localStorage.setItem(
+    "tokentrim-workloads",
+    JSON.stringify(result.data)
+  );
+
+  alert("All workloads passed validation!");
+}
+
 
   return (
     <main className="min-h-screen bg-slate-50 px-4 py-8 sm:px-6">
