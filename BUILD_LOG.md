@@ -2,7 +2,7 @@
 
 ## Day 1 — 2026-12-15
 
-**Hours worked:** 4
+**Hours worked:** 3
 
 **Shipped today:**
 - Initialized the TokenTrim project using Next.js and TypeScript.
@@ -34,7 +34,35 @@
 - Begin researching official pricing information for supported LLM providers.
 
 ## Day 2 — 2026-12-16
-[Complete after the day's work using the exact required format.]
+## Day 2 — 2026-12-16
+
+**Hours worked:** 4(with breaks in between)
+
+**Shipped today:**
+- Built the `/audit` workload input page using Next.js and TypeScript.
+- Added provider and model selection, request volume, input/output token counts, task type, quality requirements, repeated-prefix share and batch-eligible share.
+- Implemented adding and removing multiple workload entries.
+- Added browser localStorage persistence so workload data survives page refreshes.
+- Created a reusable Zod validation schema for workload inputs.
+- Integrated schema validation into the form submission process.
+- Tested valid submissions, negative values, percentages above 100%, and multiple workload submissions.
+- Ran ESLint, TypeScript type-checking and Vitest successfully.
+
+**Learned:**
+- How to define reusable validation schemas with Zod.
+- How `safeParse()` validates data and returns structured errors.
+- How to manage multiple dynamic form entries with React state.
+- How localStorage can preserve frontend form data across page refreshes.
+
+**Stuck on:**
+- Resolved lint issues related to JSX text and React state updates during localStorage restoration.
+- Initial CI test failure was resolved by adding automated health API tests.
+
+**Tomorrow:**
+- Verify the model catalogue against official provider documentation.
+- Finalize the supported model IDs and quality tiers.
+- Begin plain-English workload intake and structured AI output validation.
+
 
 ## Day 3 — 2026-12-17
 [Complete after the day's work using the exact required format.]
