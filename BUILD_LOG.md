@@ -34,34 +34,36 @@
 - Begin researching official pricing information for supported LLM providers.
 
 ## Day 2 — 2026-12-16
-## Day 2 — 2026-12-16
 
 **Hours worked:** 4(with breaks in between)
 
 **Shipped today:**
-- Built the `/audit` workload input page using Next.js and TypeScript.
-- Added provider and model selection, request volume, input/output token counts, task type, quality requirements, repeated-prefix share and batch-eligible share.
-- Implemented adding and removing multiple workload entries.
-- Added browser localStorage persistence so workload data survives page refreshes.
-- Created a reusable Zod validation schema for workload inputs.
-- Integrated schema validation into the form submission process.
-- Tested valid submissions, negative values, percentages above 100%, and multiple workload submissions.
+- Built the interactive workload audit page using Next.js and TypeScript.
+- Implemented multiple workload entries with add and remove functionality.
+- Added provider-specific model dropdowns for six LLM providers.
+- Implemented automatic model selection when changing providers.
+- Added localStorage persistence for workload data.
+- Created reusable Zod validation schemas.
+- Validated workload fields and provider-model combinations.
+- Tested multiple workload submissions and invalid input scenarios.
 - Ran ESLint, TypeScript type-checking and Vitest successfully.
 
 **Learned:**
-- How to define reusable validation schemas with Zod.
-- How `safeParse()` validates data and returns structured errors.
-- How to manage multiple dynamic form entries with React state.
-- How localStorage can preserve frontend form data across page refreshes.
+- How to create reusable Zod schemas.
+- How to manage dynamic forms in React.
+- How to connect a centralized model catalogue to dropdowns.
+- How to validate relationships between provider and model selections.
 
 **Stuck on:**
-- Resolved lint issues related to JSX text and React state updates during localStorage restoration.
-- Initial CI test failure was resolved by adding automated health API tests.
+- Resolved a model catalogue import-path and filename mismatch.
+- Identified the need to verify exact API model IDs before using them in cost calculations.
 
 **Tomorrow:**
-- Verify the model catalogue against official provider documentation.
-- Finalize the supported model IDs and quality tiers.
-- Begin plain-English workload intake and structured AI output validation.
+- Build plain-English workload intake.
+- Integrate an LLM for structured workload extraction.
+- Validate AI-generated output using Zod.
+- Implement manual fallback when AI extraction fails.
+
 
 
 ## Day 3 — 2026-12-17
