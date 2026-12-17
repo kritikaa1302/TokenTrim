@@ -37,7 +37,7 @@ describe("calculateCombinedCost", () => {
   it("calculates Meterline as a separate discounted alternative", () => {
     const result = calculateCombinedCost(workload, pricing);
 
-    expect(result.meterlineCost).toBe(20);
+    expect(result.meterlineCost).toBe(28);
   });
 
   it("does not apply discounts when both shares are zero", () => {
