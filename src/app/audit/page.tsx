@@ -1,7 +1,6 @@
 
 "use client";
 import { modelPricing } from "@/lib/pricing/catalog";
-import { calculateBaselineCost } from "@/lib/pricing/calculate";
 import { modelCandidates } from "@/lib/pricing/candidates";
 import { compareModels } from "@/lib/pricing/compare";
 import { summarizeWorkloads } from "@/lib/pricing/summary";

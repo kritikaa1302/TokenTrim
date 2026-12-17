@@ -1,3 +1,4 @@
+
 import { describe, it, expect } from "vitest";
 import { summarizeWorkloads } from "../../src/lib/pricing/summary";
 import type { ModelComparison } from "../../src/lib/pricing/compare";
@@ -6,21 +7,27 @@ const comparisons: ModelComparison[] = [
   {
     currentModel: "Current Model A",
     currentMonthlyCost: 100,
+    currentOptimizedCost: 90,
+    currentMeterlineCost: 80,
     recommendations: [
       {
         provider: "Provider A",
         modelId: "model-a",
-        modelName: "Cheaper Model A",
+        modelName: "Model A",
         qualityTier: "balanced",
         monthlyCost: 60,
-        monthlySavings: 40,
-        savingsPercentage: 40,
+        monthlySavings: 30,
+        savingsPercentage: 33.33,
+        reason: ["Lower cost"],
+        costLabel: "Cheaper",
       },
     ],
   },
   {
     currentModel: "Current Model B",
     currentMonthlyCost: 200,
+    currentOptimizedCost: 170,
+    currentMeterlineCost: 160,
     recommendations: [
       {
         provider: "Provider B",
@@ -28,8 +35,10 @@ const comparisons: ModelComparison[] = [
         modelName: "Cheaper Model B",
         qualityTier: "balanced",
         monthlyCost: 150,
-        monthlySavings: 50,
-        savingsPercentage: 25,
+        monthlySavings: 20,
+        savingsPercentage: 11.76,
+        reason: ["Lower cost"],
+        costLabel: "Cheaper",
       },
     ],
   },
@@ -56,6 +65,8 @@ describe("summarizeWorkloads", () => {
       {
         currentModel: "Current Model",
         currentMonthlyCost: 100,
+        currentOptimizedCost: 100,
+        currentMeterlineCost: 80,
         recommendations: [],
       },
     ]);
