@@ -85,7 +85,6 @@ export function recommendModels(
         currentCost !== null && currentCost > 0
           ? Number(((monthlySavings / currentCost) * 100).toFixed(2))
           : 0;
-
 const costLabel: ModelRecommendation["costLabel"] =
   currentCost === null
     ? "Same cost"
