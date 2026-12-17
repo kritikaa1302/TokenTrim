@@ -65,9 +65,30 @@
 - Implement manual fallback when AI extraction fails.
 
 
-
 ## Day 3 — 2026-12-17
-[Complete after the day's work using the exact required format.]
+
+**Hours worked:** 5
+
+**Shipped today:**
+- Integrated Gemini API for natural-language workload intake.
+- Implemented structured workload extraction and validation.
+- Added support for generating multiple workload entries from one description.
+- Added inferred-field tracking so users can identify and edit AI-generated values.
+- Tested AI intake with single and multiple workload descriptions.
+
+**Learned:**
+- How to integrate the Gemini API using the Google GenAI SDK.
+- How to validate AI-generated structured data using Zod.
+- How to handle temporary model availability and high-demand errors.
+
+**Stuck on:**
+- Initial Gemini model availability errors.
+- Temporary high-demand responses during AI intake testing.
+
+**Tomorrow:**
+- Complete fallback and error-handling tests.
+- Verify the model catalogue and pricing data.
+- Start implementing the deterministic LLM cost calculation engine.
 
 ## Day 4 — 2026-12-18
 [Complete after the day's work using the exact required format.]
