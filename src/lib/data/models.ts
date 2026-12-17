@@ -110,30 +110,58 @@ export const models: Model[] = [
   {
     provider: "Mistral",
     id: "mistral-large-latest",
-    name: "Mistral Large",
+    name: "Mistral Large 4",
     tier: "flagship",
     modelDocsUrl: "https://docs.mistral.ai/models",
-    pricingUrl: "https://mistral.ai/pricing/api/",
+    pricingUrl: "https://docs.mistral.ai/inference/pricing",
   },
   {
     provider: "Mistral",
     id: "mistral-small-latest",
-    name: "Mistral Small",
+    name: "Mistral Small 4",
     tier: "mid-tier",
     modelDocsUrl: "https://docs.mistral.ai/models",
-    pricingUrl: "https://mistral.ai/pricing/api/",
+    pricingUrl: "https://docs.mistral.ai/inference/pricing",
   },
   {
     provider: "Mistral",
-    id: "ministral-3b-latest",
-    name: "Ministral 3B",
+    id: "ministral-3-3b",
+    name: "Ministral 3 3B",
     tier: "smallest",
     modelDocsUrl: "https://docs.mistral.ai/models",
-    pricingUrl: "https://mistral.ai/pricing/api/",
+    pricingUrl: "https://docs.mistral.ai/inference/pricing",
   },
 
-  // DeepSeek — currently documented API offerings
+  // Groq — hosted open-weight models
+  // Groq — hosted open-weight models
+
+  // Groq — hosted open-weight models
   {
+    provider: "Groq",
+    id: "openai/gpt-oss-120b",
+    name: "GPT-OSS 120B",
+    tier: "flagship",
+    modelDocsUrl: "https://console.groq.com/docs/models",
+    pricingUrl: "https://console.groq.com/docs/models",
+  },
+  {
+    provider: "Groq",
+    id: "openai/gpt-oss-20b",
+    name: "GPT-OSS 20B",
+    tier: "mid-tier",
+    modelDocsUrl: "https://console.groq.com/docs/models",
+    pricingUrl: "https://console.groq.com/docs/models",
+  },
+  {
+    provider: "Groq",
+    id: "openai/gpt-oss-safeguard-20b",
+    name: "GPT-OSS Safeguard 20B",
+    tier: "smallest",
+    modelDocsUrl: "https://console.groq.com/docs/models",
+    pricingUrl: "https://console.groq.com/docs/models",
+  },
+
+    {
     provider: "DeepSeek",
     id: "deepseek-v4-pro",
     name: "DeepSeek V4 Pro",
@@ -150,31 +178,6 @@ export const models: Model[] = [
     pricingUrl: "https://api-docs.deepseek.com/quick_start/pricing/",
   },
 
-  // Groq — hosted open-weight models
-  {
-    provider: "Groq",
-    id: "openai/gpt-oss-120b",
-    name: "GPT OSS 120B",
-    tier: "flagship",
-    modelDocsUrl: "https://console.groq.com/docs/models",
-    pricingUrl: "https://groq.com/pricing/",
-  },
-  {
-    provider: "Groq",
-    id: "openai/gpt-oss-20b",
-    name: "GPT OSS 20B",
-    tier: "mid-tier",
-    modelDocsUrl: "https://console.groq.com/docs/models",
-    pricingUrl: "https://groq.com/pricing/",
-  },
-  {
-    provider: "Groq",
-    id: "llama-3.1-8b-instant",
-    name: "Llama 3.1 8B",
-    tier: "smallest",
-    modelDocsUrl: "https://console.groq.com/docs/models",
-    pricingUrl: "https://groq.com/pricing/",
-  },
 ];
 
 export function getModelsByProvider(provider: Provider): Model[] {

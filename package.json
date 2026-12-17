@@ -12,6 +12,7 @@
     "test:watch": "vitest"
   },
   "dependencies": {
+    "@google/genai": "^3.11.0",
     "@hookform/resolvers": "latest",
     "@supabase/supabase-js": "latest",
     "clsx": "latest",
