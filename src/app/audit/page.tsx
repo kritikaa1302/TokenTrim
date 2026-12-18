@@ -7,7 +7,7 @@ import { summarizeWorkloads } from "@/lib/pricing/summary";
 import { calculateCombinedCost } from "@/lib/pricing/optimize";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-
+import LeadCaptureForm from "@/components/LeadCaptureForm";
 import {
   providers,
   getModelsByProvider,
@@ -84,6 +84,9 @@ export default function AuditPage() {
     useState<Record<string, string[]>>({});
 const [submittedWorkloads, setSubmittedWorkloads] =
   useState<ValidatedWorkload[] | null>(null);
+  const [shareLoading, setShareLoading] = useState(false);
+  const [shareUrl, setShareUrl] = useState("");
+  const [shareError, setShareError] = useState("");
   // Restore previously saved workloads from localStorage.
   useEffect(() => {
     let cancelled = false;
@@ -132,6 +135,36 @@ const [submittedWorkloads, setSubmittedWorkloads] =
       cancelled = true;
     };
   }, []);
+  async function handleShareReport(reportData: Record<string, unknown>) {
+    setShareLoading(true);
+    setShareError("");
+    setShareUrl("");
+
+    try {
+      const response = await fetch("/api/reports", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ reportData }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || "Unable to create report.");
+      }
+
+      const url = `${window.location.origin}/report/${data.shareId}`;
+      setShareUrl(url);
+    } catch (error) {
+      setShareError(
+        error instanceof Error ? error.message : "Something went wrong."
+      );
+    } finally {
+      setShareLoading(false);
+    }
+  }
 
   // Save workloads whenever the form changes.
   useEffect(() => {
@@ -786,6 +819,16 @@ setSubmittedWorkloads(result.data);
             comparisons.map((item) => item.comparison)
           );
 
+          const reportData = {
+            generatedAt: new Date().toISOString(),
+            summary,
+            comparisons: comparisons.map((item) => ({
+              comparison: item.comparison,
+              currentOptimizedCost: item.currentOptimizedCost,
+              workloadId: item.workloadId,
+            })),
+          };
+
           const unpricedCount =
             submittedWorkloads.length - comparisons.length;
 
@@ -996,6 +1039,54 @@ setSubmittedWorkloads(result.data);
   })()}
 </div>
 
+                  {/* Shareable report */}
+                  <div className="mt-6 rounded-xl border border-slate-200 p-5">
+                    <h3 className="font-semibold text-slate-900">
+                      Share your optimization report
+                    </h3>
+                    <p className="mt-1 text-sm text-slate-500">
+                      Generate a link to view these audit results.
+                    </p>
+
+                    <button
+                      type="button"
+                      onClick={() => handleShareReport(reportData)}
+                      disabled={shareLoading}
+                      className="mt-4 rounded-xl bg-blue-600 px-5 py-3 font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
+                    >
+                      {shareLoading ? "Creating report..." : "Share Report"}
+                    </button>
+
+                    {shareUrl && (
+                      <div className="mt-4 rounded-lg bg-green-50 p-4">
+                        <p className="text-sm font-semibold text-green-800">
+                          Report created successfully!
+                        </p>
+                        <div className="mt-2 flex flex-wrap gap-2">
+                          <input
+                            readOnly
+                            value={shareUrl}
+                            className="min-w-0 flex-1 rounded-lg border p-2 text-sm"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => {
+                              void navigator.clipboard.writeText(shareUrl);
+                            }}
+                            className="rounded-lg bg-slate-900 px-4 py-2 text-sm text-white"
+                          >
+                            Copy link
+                          </button>
+                        </div>
+                      </div>
+                    )}
+
+                    {shareError && (
+                      <p role="alert" className="mt-3 text-sm text-red-600">
+                        {shareError}
+                      </p>
+                    )}
+                  </div>
 
                   {/* Individual workloads */}
                   <div className="mt-8 space-y-6">
@@ -1131,8 +1222,9 @@ setSubmittedWorkloads(result.data);
             </section>
           );
         })()}
-
+      
       </div>
+        <LeadCaptureForm />
     </main>
   );
 }
