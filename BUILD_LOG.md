@@ -91,7 +91,38 @@
 - Start implementing the deterministic LLM cost calculation engine.
 
 ## Day 4 — 2026-12-18
-[Complete after the day's work using the exact required format.]
+
+**Hours worked:** 7
+
+**Shipped today:**
+- Built the cost optimization dashboard with current and optimized spending comparisons.
+- Added model recommendations with estimated savings and optimization explanations.
+- Implemented the Meterline committed-capacity pricing scenario with a separate 20% discount calculation.
+- Added savings visualization and model comparison results.
+- Integrated Supabase for storing leads and shareable audit reports.
+- Implemented public report sharing through unique report URLs.
+- Added lead capture form with Supabase storage.
+- Integrated Resend for lead notification emails.
+- Implemented API rate limiting for report and lead endpoints.
+- Added Open Graph image generation for report sharing.
+- Added a daily AI budget reservation guard with a $5 application-level limit using Supabase.
+
+**Learned:**
+- Integrating Supabase with Next.js API routes.
+- Implementing server-side database operations and API rate limiting.
+- Handling lead notifications using Resend.
+- Generating shareable reports and social preview metadata.
+- Managing AI usage reservations through database functions.
+
+**Stuck on:**
+- Improving actual AI token usage and cost reconciliation.
+- Final verification of model pricing and optimization assumptions.
+
+**Tomorrow:**
+- Complete security and integration testing.
+- Verify pricing data and model capabilities.
+- Review documentation and prepare production deployment.
+
 
 ## Day 5 — 2026-12-19
 [Complete after the day's work using the exact required format.]

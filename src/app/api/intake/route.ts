@@ -4,7 +4,7 @@ import { GoogleGenAI } from "@google/genai";
 import { z } from "zod";
 import { models } from "@/lib/data/models";
 import { workloadListSchema } from "@/lib/schemas/workload";
-
+import { reserveAiBudget } from "@/lib/security/ai-budget";
 export const runtime = "nodejs";
 export const maxDuration = 30;
 
@@ -79,7 +79,25 @@ export async function POST(request: Request) {
       { status: 400 }
     );
   }
+// Reserve daily AI budget before calling Gemini.
+try {
+  const budgetAvailable = await reserveAiBudget();
 
+  if (!budgetAvailable) {
+    return NextResponse.json(
+      {
+        error:
+          "Daily AI usage budget of $5 has been reached. Please use the manual workload form or try again tomorrow.",
+      },
+      { status: 429 }
+    );
+  }
+} catch {
+  return NextResponse.json(
+    { error: "AI budget service is unavailable. Please use the manual form." },
+    { status: 503 }
+  );
+}
   // 3. Prepare the model catalogue and extraction prompt.
   const availableModels = models.map((item) => ({
     provider: item.provider,

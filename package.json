@@ -22,7 +22,7 @@
     "react-dom": "latest",
     "react-hook-form": "latest",
     "recharts": "latest",
-    "resend": "latest",
+    "resend": "^6.49.0",
     "tailwind-merge": "latest",
     "zod": "latest"
   },
