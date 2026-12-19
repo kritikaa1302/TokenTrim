@@ -1,3 +1,4 @@
+
 import type { ModelPricing } from "./types";
 import { calculateBaselineCost } from "./calculate";
 import { applyMeterlineDiscount } from "./meterline";
@@ -23,6 +24,22 @@ export function calculateCombinedCost(
   workload: OptimizableWorkload,
   pricing: ModelPricing
 ): CombinedCostResult {
+  // Validate workload quantities.
+  const quantities = [
+    workload.requestsPerMonth,
+    workload.inputTokens,
+    workload.outputTokens,
+  ];
+
+  if (
+    quantities.some(
+      (value) => !Number.isFinite(value) || value < 0
+    )
+  ) {
+    throw new Error("Workload quantities must be finite and non-negative.");
+  }
+
+  // Validate optimization percentages.
   const percentages = [
     workload.repeatedPrefixShare,
     workload.batchEligibleShare,
@@ -38,8 +55,27 @@ export function calculateCombinedCost(
 
   const baselineCost = calculateBaselineCost(workload, pricing);
 
-  const batchShare = workload.batchEligibleShare / 100;
-  const cacheShare = workload.repeatedPrefixShare / 100;
+  // Respect explicit provider capability flags.
+  // Fall back to the presence of discounted prices for older catalogue entries.
+  const supportsCaching =
+    pricing.supportsPromptCaching ??
+    pricing.cachedInputPricePerMillion !== undefined;
+
+  const supportsBatch =
+    pricing.supportsBatch ??
+    (
+      pricing.batchInputPricePerMillion !== undefined ||
+      pricing.batchOutputPricePerMillion !== undefined
+    );
+
+  // Unsupported optimization features are not applied.
+  const batchShare = supportsBatch
+    ? workload.batchEligibleShare / 100
+    : 0;
+
+  const cacheShare = supportsCaching
+    ? workload.repeatedPrefixShare / 100
+    : 0;
 
   const totalInputTokens =
     workload.requestsPerMonth * workload.inputTokens;
@@ -47,7 +83,7 @@ export function calculateCombinedCost(
   const totalOutputTokens =
     workload.requestsPerMonth * workload.outputTokens;
 
-  // Allocate batch-eligible requests first.
+  // Allocate batch-eligible traffic first.
   const batchInputTokens = totalInputTokens * batchShare;
   const regularInputTokens = totalInputTokens - batchInputTokens;
 
@@ -55,6 +91,7 @@ export function calculateCombinedCost(
   const regularOutputTokens = totalOutputTokens - batchOutputTokens;
 
   // Apply caching only to non-batch input tokens.
+  // This prevents stacking batch and caching discounts.
   const cachedInputTokens = regularInputTokens * cacheShare;
   const uncachedInputTokens = regularInputTokens - cachedInputTokens;
 
@@ -91,8 +128,9 @@ export function calculateCombinedCost(
     ).toFixed(6)
   );
 
-  // Meterline is presented as a separate pricing alternative.
-const meterlineCost = applyMeterlineDiscount(baselineCost);
+  // Meterline remains a separate pricing alternative.
+  const meterlineCost = applyMeterlineDiscount(baselineCost);
+
   const savings = Number(
     (baselineCost - optimizedCost).toFixed(6)
   );

@@ -1,19 +1,26 @@
+
 export type ModelPricing = {
   provider: string;
   modelId: string;
   modelName: string;
   pricingNotes?: string;
 
-  // Prices per 1 million tokens, in USD
+  // Standard prices per 1 million tokens, in USD
   inputPricePerMillion: number;
   outputPricePerMillion: number;
 
-  // Optional discounted input-token pricing
+  // Optional provider-supported discounts
   cachedInputPricePerMillion?: number;
-
-  // Optional batch API pricing
   batchInputPricePerMillion?: number;
   batchOutputPricePerMillion?: number;
+
+  // Explicitly identify supported pricing features
+  supportsPromptCaching?: boolean;
+  supportsBatch?: boolean;
+
+  // Pricing conditions
+  pricingType?: "standard" | "peak" | "off-peak" | "preview";
+  pricingRegion?: string;
 
   // Source and verification information
   pricingSource: string;
