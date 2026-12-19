@@ -133,9 +133,7 @@ export const models: Model[] = [
   },
 
   // Groq — hosted open-weight models
-  // Groq — hosted open-weight models
 
-  // Groq — hosted open-weight models
   {
     provider: "Groq",
     id: "openai/gpt-oss-120b",

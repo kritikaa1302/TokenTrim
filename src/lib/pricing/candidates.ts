@@ -10,15 +10,17 @@ const tierMapping: Record<ModelTier, ModelCandidate["qualityTier"]> = {
   smallest: "budget",
 };
 
-// Only include task types each model has been verified to support.
-// Start conservatively; expand after checking provider documentation.
-const supportedTasks: Record<string, string[]> = {
+// Explicitly restricted model capabilities.
+// GPT-OSS Safeguard is specialized for safety classification.
+const verifiedTaskTypes: Record<string, string[]> = {
   "openai/gpt-oss-safeguard-20b": [
     "Classification / Extraction",
   ],
 };
 
-const generalTaskTypes = [
+// Provisional task assumptions for general-purpose models.
+// These are not independent benchmark results.
+const provisionalTaskTypes = [
   "Chat",
   "Classification / Extraction",
   "Summarisation",
@@ -40,7 +42,7 @@ export const modelCandidates: ModelCandidate[] = models.flatMap(
         pricing,
         qualityTier: tierMapping[model.tier],
         supportedTaskTypes:
-          supportedTasks[model.id] ?? generalTaskTypes,
+          verifiedTaskTypes[model.id] ?? provisionalTaskTypes,
       },
     ];
   }

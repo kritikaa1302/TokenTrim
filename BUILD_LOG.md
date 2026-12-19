@@ -125,7 +125,35 @@
 
 
 ## Day 5 — 2026-12-19
-[Complete after the day's work using the exact required format.]
+
+**Hours worked:** [Enter actual hours]
+
+**Shipped today:**
+- Improved pricing calculation validation for workload quantities and optimization percentages.
+- Added provider capability checks for prompt caching and batch processing.
+- Prevented caching and batch discounts from being applied to the same input tokens.
+- Expanded pricing optimization tests to cover unsupported features, invalid inputs and zero-token workloads.
+- Reviewed provider pricing sources and documented pricing assumptions and limitations.
+- Reviewed model quality-tier classifications and recommendation eligibility.
+- Updated model candidate configuration to make provisional task assumptions explicit.
+- Removed the deprecated Edge Runtime configuration from the Open Graph route.
+
+**Learned:**
+- Handling provider-specific pricing capabilities.
+- Designing safer cost optimization calculations.
+- Testing pricing edge cases and discount interactions.
+- Distinguishing heuristic model recommendations from benchmark-verified results.
+
+**Stuck on:**
+- Some model pricing and capability assumptions still require further official-source verification.
+- Model quality tiers are heuristic rather than independently benchmarked.
+
+**Tomorrow:**
+- Complete end-to-end testing and security review.
+- Verify remaining pricing and model capability assumptions.
+- Prepare production deployment.
+- Finalize project documentation and submission materials.
+
 
 ## Day 6 — 2026-12-20
 [Complete after the day's work using the exact required format.]
