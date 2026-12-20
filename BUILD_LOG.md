@@ -126,7 +126,7 @@
 
 ## Day 5 — 2026-12-19
 
-**Hours worked:** [Enter actual hours]
+**Hours worked:** 8
 
 **Shipped today:**
 - Improved pricing calculation validation for workload quantities and optimization percentages.
@@ -154,6 +154,34 @@
 - Prepare production deployment.
 - Finalize project documentation and submission materials.
 
-
 ## Day 6 — 2026-12-20
-[Complete after the day's work using the exact required format.]
+
+**Hours worked:** 3
+
+### Shipped today
+- Completed and reviewed the project documentation.
+- Added project screenshots and updated the README structure.
+- Reviewed the public GitHub repository against the assignment deliverables.
+- Reviewed automated test coverage and identified additional LLM output validation tests.
+- Reviewed the live deployment and prepared the final production testing checklist.
+- Documented preliminary customer research and identified gaps requiring further interviews.
+- Prepared the project for final demonstration and submission.
+
+### Learned
+- The importance of distinguishing implemented features from independently verified functionality.
+- How to document technical trade-offs and known limitations.
+- Why customer discovery must distinguish subscription spending from separately billed API usage.
+- Why passing automated tests does not automatically establish complete production readiness.
+
+### Stuck on
+- The demo video still needs to be recorded and linked in the README.
+- Three qualifying interviews with people paying for LLM APIs are still required.
+- Additional verification is needed for the daily AI spending limit and provider pricing assumptions.
+- Additional tests are needed for malformed and schema-invalid LLM-generated output.
+
+### Next
+- Record and upload the product demonstration.
+- Add the actual demo video URL to the README.
+- Complete qualifying customer interviews and update the research document.
+- Verify AI budget enforcement and remaining pricing assumptions.
+- Run final production smoke tests and submit the assignment.

@@ -1,105 +1,166 @@
-# Customer Conversations
+# Customer Research — TokenTrim
 
-> Preliminary customer research based on conversations on 20 December 2026. Subscription spending is distinguished from API spending. Exact quotations and API usage details require further confirmation.
+## Research status
 
-## 1. Keshav
+This document separates preliminary conversations from qualifying customer interviews.
+
+**Research date:** 20 December 2026  
+**Product:** TokenTrim — LLM API cost optimization and workload analysis.
+
+The preliminary conversations below are based on information shared during informal discussions. They are not presented as three completed interviews with paid LLM API customers. No direct quotations have been invented.
+
+---
+
+## 1. Preliminary conversation — Keshav
 
 - **Role:** Developer
-- **Company:** Caplas LLP
-- **Company stage:** Not confirmed
-- **AI tools:** ChatGPT subscription and free Claude API access, as reported
-- **Reported monthly subscription spending:** Approximately ₹399–₹400 (around $4.30)
-- **Date:** 20 December 2026
+- **Organization:** Kaplas LLP
+- **Company stage:** startup based
+- **Reported AI tools:** ChatGPT subscription and free Claude API access
+- **Reported monthly subscription spending:** Approximately ₹399–₹400
+- **Paid API usage:** Not established
+- **Conversation date:** 20 December 2026
 
-### Discussion and insights
+### Observations
 
-Keshav uses ChatGPT and Claude for development-related work. He considers ChatGPT a more budget-friendly option and prefers to minimize his AI-related expenses.
+Keshav uses AI tools for development-related work. He described the difficulty of paying a recurring subscription during months when his AI usage is low.
 
-He also expressed frustration with recurring monthly subscription charges. His workload changes from month to month. During busy months, he uses AI extensively, but during quieter months, he may have very little work while still paying the subscription fee.
+His usage varies: some months involve extensive AI-assisted work, while other months are quieter. A fixed monthly subscription can therefore feel less valuable during low-usage periods.
 
-### Main pain points
-- Fixed recurring subscription costs despite changing usage.
-- Paying during months with little or no work.
-- Finding affordable AI tools.
-- Comparing the value offered by different AI services.
+### Potential pain point
 
-### Direct quotations
-Exact quotations were not recorded and need to be confirmed with the participant.
-
-### Most interesting insight
-The participant's frustration is related not only to subscription affordability but also to the lack of flexibility when his monthly usage changes.
+The difference between fixed subscription costs and variable usage-based API costs may be important to developers with fluctuating workloads.
 
 ### Product implication
-TokenTrim should make cost comparisons transparent and explain potential savings. It should distinguish subscription expenses from variable API costs.
+
+TokenTrim should clearly distinguish subscription costs from API costs. It should not imply that subscription plans can automatically be optimized through API model routing.
+
+### Evidence limitations
+
+No exact quotation was recorded. His reported Claude API access was free, so this conversation does not establish paid LLM API usage.
 
 ---
 
-## 2. Priyanshi
+## 2. Preliminary conversation — Priyanshi
 
 - **Role:** Student, intern and freelancer
-- **Company:** Not associated with a company
-- **Company stage:** Individual freelancer
-- **AI tool:** Gemini paid/student subscription
-- **Reported monthly subscription spending:** ₹1,950 (approximately $21.10)
-- **Date:** 20 December 2026
+- **Organization:** Individual; no company affiliation reported
+- **Company stage:** Not applicable
+- **Reported AI tool:** Gemini paid/student subscription
+- **Reported monthly subscription spending:** Approximately ₹1,950
+- **Paid API usage:** Not established
+- **Conversation date:** 20 December 2026
 
-### Discussion and insights
+### Observations
 
-Priyanshi uses the paid/student version of Gemini through a monthly subscription. Her reported subscription expense is ₹1,950 per month.
+Priyanshi uses a paid/student Gemini subscription. Her reported subscription spending is approximately ₹1,950 per month.
 
-As a student, intern and freelancer, affordability is relevant when choosing AI tools. The subscription provides access to paid AI capabilities, although further discussion is needed to understand how frequently she uses it and whether the price feels worthwhile.
+Her situation highlights the importance of affordability for individual users who use AI for learning, internships and freelance work.
 
-### Main pain points
-Further questions are needed to establish whether she experiences specific problems with subscription costs, usage limits or API spending.
+### Potential pain point
 
-### Direct quotations
-Exact quotations were not recorded and need to be confirmed with the participant.
-
-### Most interesting insight
-Her reported monthly spending is higher than the amount initially recorded, highlighting the importance of accurately understanding users' actual AI expenses.
+The value of a paid AI plan may depend on how frequently the user relies on its premium capabilities.
 
 ### Product implication
-TokenTrim should make cost estimates easy to understand and help users evaluate cheaper alternatives without overlooking their quality requirements.
+
+TokenTrim should make its cost comparisons understandable to individuals as well as engineering teams, while clearly explaining that API cost estimates do not represent subscription fees.
+
+### Evidence limitations
+
+No exact quotation was recorded. A Gemini subscription does not establish separately billed API usage.
 
 ---
 
-## 3. Sonal
+## 3. Preliminary conversation — Sonal
 
 - **Role:** Freelancer and fresher
-- **Company:** Not associated with a company
-- **Company stage:** Individual freelancer / early-career professional
-- **AI usage:** Free versions of AI tools
+- **Organization:** Individual
+- **Company stage:** Not applicable
+- **Reported AI usage:** Free versions of AI tools
 - **Reported monthly paid AI spending:** None reported
-- **Date:** 20 December 2026
+- **Paid API usage:** Not established
+- **Conversation date:** 20 December 2026
 
-### Discussion and insights
+### Observations
 
-Sonal uses AI tools but currently relies on their free versions. She does not report paying for AI subscriptions or API usage.
+Sonal currently relies on free AI tools and does not report paying for AI subscriptions or API usage.
 
-### Main pain points
-No specific cost-related problem has been established yet. Further discussion would help understand whether free-tier limitations affect her work.
+### Potential pain point
 
-### Direct quotations
-Exact quotations were not recorded and need to be confirmed with the participant.
-
-### Most interesting insight
-Some AI users are comfortable with free versions and do not currently have a reason to pay for AI services.
+Free-tier limitations may eventually become relevant if usage increases, but no specific cost-related problem has been established.
 
 ### Product implication
-TokenTrim should focus on developers and teams with meaningful AI workloads and actual API spending rather than assuming every AI user needs cost optimization.
+
+TokenTrim should prioritize users with meaningful API workloads and actual API spending rather than assuming every AI user needs a cost optimization product.
+
+### Evidence limitations
+
+No exact quotation was recorded. This conversation does not qualify as an interview with a paid API customer.
 
 ---
 
-## Overall Research Observations
+## Preliminary findings
 
-1. Affordability influences AI tool selection.
-2. Fixed monthly subscriptions can frustrate users whose workloads fluctuate.
-3. Users have different spending patterns depending on their work and career stage.
-4. Some AI users rely entirely on free versions.
-5. Subscription spending and API spending must be evaluated separately.
+1. Subscription spending and API spending are different and should not be combined.
+2. Fixed subscriptions can feel less valuable when usage varies.
+3. Individual users and professional developers have different spending patterns.
+4. Some AI users are satisfied with free tools.
+5. A cost optimization product should focus on users with measurable API workloads.
 
-## Research Limitations
+These are preliminary observations, not statistically representative findings.
 
-These are preliminary conversations. Keshav's ChatGPT subscription and free Claude API access do not establish paid API usage. Priyanshi's Gemini subscription also needs to be distinguished from separately billed API usage. Sonal does not currently report paid AI usage.
+---
 
-The assignment's requirement for three conversations with people who pay for LLM APIs is therefore not yet fully verified. Additional interviews with API-paying developers, founders or engineering leads are needed.
+## Additional customer interviews required
+
+The assignment requires three conversations with people who actually pay for LLM APIs.
+
+Potential participants:
+- Developers integrating OpenAI, Anthropic or Gemini APIs into applications.
+- Founders building AI-powered products.
+- Engineering leads managing API expenditure for a team.
+
+### Interview questions
+
+1. What AI-powered product or workflow are you building?
+2. Which LLM providers and models do you currently use?
+3. Do you pay for API usage separately from subscriptions?
+4. Approximately how much do you spend on LLM APIs each month?
+5. How do you monitor that spending?
+6. Have your API costs increased as usage has grown?
+7. Have you tried switching to cheaper models?
+8. What prevents you from using cheaper models more often?
+9. Do you use prompt caching or batch processing?
+10. What is the biggest challenge in controlling your LLM API bill?
+11. Would a workload-based cost comparison be useful?
+12. What would make you trust or reject the savings estimate?
+
+### Record each actual interview
+
+For every participant, record:
+
+- Participant name or approved initials.
+- Role and organization.
+- Company stage.
+- Interview date and duration.
+- Providers and models used.
+- Approximate monthly API spend or an explicit statement that the participant declined to disclose it.
+- At least three exact quotations, with permission.
+- Most surprising insight.
+- Product change or decision resulting from the interview.
+
+Do not reconstruct quotations from memory. If a quotation was not recorded or confirmed, label it as a paraphrase rather than a direct quote.
+
+---
+
+## Current validation status
+
+| Requirement | Status |
+|---|---|
+| Three preliminary conversations documented | Complete |
+| Three paid API customers identified | Not verified |
+| Three qualifying interviews | Pending |
+| Three genuine quotations per qualifying interview | Pending |
+| Product changes based on qualifying interviews | Pending |
+
+**Research conclusion:** The preliminary discussions provide useful context about AI affordability, but they do not yet validate demand among users who pay for LLM APIs. Further customer discovery is required before making that claim.
