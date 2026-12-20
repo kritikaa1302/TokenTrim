@@ -1,56 +1,80 @@
-# TESTS
+# TokenTrim — Automated Tests
 
-# TokenTrim — Test Documentation
+## Overview
 
-## 1. Testing Setup
+TokenTrim uses Vitest for automated testing. The test suite currently contains 10 test files and 57 passing tests.
 
-- **Framework:** Vitest
-- **Validation:** Zod
-- **Test environment:** Node.js
-- **Test command:** `npm test`
+The tests cover pricing calculations, optimization logic, model recommendations, workload validation, AI intake behaviour, and API health checks.
 
-## 2. Current Test Coverage
+## Test files and coverage
 
-### Health API
-- Verifies that the health endpoint returns a successful response.
-- Checks the response structure.
-- Verifies the expected health status.
+| Test file | Tests | Coverage |
+|---|---:|---|
+| `tests/health.test.ts` | 3 | Health endpoint behaviour |
+| `tests/intake/intake.test.ts` | 6 | AI intake behaviour and response handling |
+| `tests/intake/workload-validation.test.ts` | 3 | Workload schema validation |
+| `tests/pricing/calculate.test.ts` | 9 | Baseline, caching and batch cost calculations |
+| `tests/pricing/catalog.test.ts` | 7 | Model pricing catalogue |
+| `tests/pricing/recommend.test.ts` | 4 | Model recommendation logic |
+| `tests/pricing/optimize.test.ts` | 12 | Combined optimization and savings calculations |
+| `tests/pricing/compare.test.ts` | 4 | Cost comparison calculations |
+| `tests/pricing/meterline.test.ts` | 5 | Meterline committed-capacity discount calculations |
+| `tests/pricing/summary.test.ts` | 4 | Aggregated cost and savings summaries |
 
-### AI Intake API
-- Rejects requests when the Gemini API key is missing.
-- Rejects invalid JSON.
-- Rejects requests with a missing description.
-- Rejects descriptions shorter than the minimum length.
-- Rejects descriptions exceeding 4,000 characters.
-- Rejects oversized request bodies.
+## Important test scenarios
 
-### Workload Validation
-- Accepts valid provider and model combinations.
-- Rejects models associated with a different provider.
-- Rejects percentage values greater than 100.
+### 1. Cost engine
 
-## 3. Test Results
+The pricing tests cover:
 
-Current automated test suite: **12 passing tests**
+- Baseline monthly cost calculations.
+- Prompt caching calculations.
+- Batch processing discounts.
+- Model recommendation and cost comparisons.
+- Meterline's separate 20% committed-capacity discount assumption.
+- Unsupported optimization capabilities.
+- Invalid percentages and negative workload quantities.
+- Prevention of double-counting caching and batch savings.
 
-Run the suite using:
+### 2. AI intake and validation
+
+The intake tests cover:
+
+- AI intake behaviour.
+- Handling of intake responses.
+- Workload schema validation.
+- Validation of structured workload information before it is used.
+
+### 3. API health
+
+The health tests verify the health endpoint's expected behaviour.
+
+## Running the tests
+
+Run all automated tests:
 
 ```bash
 npm test
 ```
 
-## 4. Additional Tests Planned
+Run the test suite in watch mode if supported by the project configuration:
 
-The following tests will be added as the cost optimization engine is implemented:
+```bash
+npx vitest
+```
 
-- Verify baseline monthly cost calculations.
-- Verify batch pricing calculations.
-- Verify prompt caching savings.
-- Verify committed-capacity discount calculations.
-- Verify that optimization techniques do not double-count savings.
-- Verify model recommendations respect quality requirements.
-- Test malformed and invalid AI-generated workload responses.
+## Latest test result
 
-## 5. Testing Philosophy
+**Date:** 20 December 2026
 
-TokenTrim uses deterministic validation and cost calculations wherever possible. AI-generated workload data is treated as untrusted input and must pass schema validation before it can be used by the application.
+```text
+Test Files: 10 passed (10)
+Tests:      57 passed (57)
+Duration:   3.09 seconds
+```
+
+All 57 tests passed in the latest reported test run.
+
+## Continuous Integration
+
+The project uses GitHub Actions to run linting, TypeScript type checking, and automated tests on pushes to the main branch.
