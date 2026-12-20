@@ -19,9 +19,9 @@ Financial calculations are tested independently of the LLM so that the cost engi
 
 The latest recorded test run completed with:
 
-- **Test files:** 10 passed
-- **Tests:** 57 passed
-- **Duration:** 3.09 seconds
+- **Test files:** 11 passed
+- **Tests:** 60 passed
+- **Duration:** 1.79 seconds
 - **Reported run date:** 20 December 2026
 
 | Test file | Tests | Coverage |
@@ -29,6 +29,7 @@ The latest recorded test run completed with:
 | `tests/health.test.ts` | 3 | Health endpoint behaviour |
 | `tests/intake/intake.test.ts` | 6 | AI intake behaviour and response handling |
 | `tests/intake/workload-validation.test.ts` | 3 | Workload schema validation |
+| `tests/intake/ai-intake-validation.test.ts` | 3 | Malformed JSON, invalid generated workload data and valid AI output |
 | `tests/pricing/calculate.test.ts` | 9 | Baseline, caching and batch cost calculations |
 | `tests/pricing/catalog.test.ts` | 7 | Model pricing catalogue |
 | `tests/pricing/recommend.test.ts` | 4 | Model recommendation logic |
@@ -36,7 +37,7 @@ The latest recorded test run completed with:
 | `tests/pricing/compare.test.ts` | 4 | Cost comparison calculations |
 | `tests/pricing/meterline.test.ts` | 5 | Meterline discount calculations |
 | `tests/pricing/summary.test.ts` | 4 | Aggregated cost and savings summaries |
-| **Total** | **57** | |
+| **Total** | **60** | |
 
 ## 3. Cost engine test coverage
 
@@ -57,28 +58,28 @@ The purpose of these tests is to ensure that optimization calculations remain pr
 
 ## 4. AI intake and validation
 
-The existing intake and validation tests cover:
+The intake and validation tests cover:
 
 - AI intake request handling.
 - Missing API key and invalid request handling.
 - Input limits.
 - Workload schema validation.
 - Validation of structured workload information before it is used.
+- Rejection of malformed JSON returned by the model.
+- Rejection of valid JSON containing invalid or unsupported workload fields.
+- Acceptance of valid structured AI-generated workload data.
 
-### Additional tests required
+### Additional AI output validation tests
 
-The assignment requires at least two automated tests specifically validating LLM-generated output.
+File: `tests/intake/ai-intake-validation.test.ts`
 
-Add and run tests for these cases:
+| Test | Expected result | Status |
+|---|---|---|
+| Malformed JSON returned by the model | Intake rejects the response with a controlled `invalid_json` error | Passed |
+| Valid JSON with invalid workload fields | Schema validation rejects the response with `invalid_workloads` | Passed |
+| Valid structured workload response | Validation accepts the generated workload data | Passed |
 
-| Test | Expected result |
-|---|---|
-| Malformed JSON returned by the model | Intake rejects the response safely and returns a controlled error or fallback |
-| Valid JSON with invalid workload fields | Zod validation rejects the generated data before it reaches the cost engine |
-
-These two tests must exercise the actual parsing and validation boundary, not just validate manually supplied objects.
-
-**Status:** These two additional tests must be implemented and verified before claiming this requirement is complete.
+These tests exercise the AI output parsing and validation boundary before generated data can be used by the application.
 
 ## 5. API health tests
 
@@ -139,4 +140,3 @@ The latest repository CI run was reported as successful.
 - Pricing tests verify application calculations, not the accuracy of every provider's published price.
 - Model recommendations use application-level quality and capability assumptions that require ongoing review.
 - A successful test run does not independently prove production security, provider billing accuracy or a strict daily API spending cap.
-
