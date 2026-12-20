@@ -175,13 +175,9 @@
 
 ### Stuck on
 - The demo video still needs to be recorded and linked in the README.
-- Three qualifying interviews with people paying for LLM APIs are still required.
 - Additional verification is needed for the daily AI spending limit and provider pricing assumptions.
 - Additional tests are needed for malformed and schema-invalid LLM-generated output.
 
 ### Next
 - Record and upload the product demonstration.
 - Add the actual demo video URL to the README.
-- Complete qualifying customer interviews and update the research document.
-- Verify AI budget enforcement and remaining pricing assumptions.
-- Run final production smoke tests and submit the assignment.
