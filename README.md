@@ -16,11 +16,11 @@ TokenTrim is a developer-focused LLM API cost optimization platform that helps t
 
 ### Homepage
 
-![TokenTrim Homepage](screenshots/homepage.png)
+![TokenTrim Homepage](screenshots/homepage1.png)
 
 ### Workload Audit
 
-![TokenTrim Workload Audit](screenshots/audit.png)
+![TokenTrim Workload Audit](screenshots/audit1.png)
 
 ### Cost Optimization Results
 
