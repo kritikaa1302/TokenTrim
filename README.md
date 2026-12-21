@@ -10,7 +10,7 @@ TokenTrim is a developer-focused LLM API cost optimization platform that helps t
 
 **GitHub repository:** https://github.com/kritikaa1302/TokenTrim
 
-**Demo video:** [Add the actual demo video URL after uploading]
+**Demo video:** https://drive.google.com/file/d/19zLrn69MDviNSjuaf1BUL1hwgE0FCMyX/view?usp=sharing
 
 ## Screenshots
 
